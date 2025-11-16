@@ -1,0 +1,29 @@
+{
+  "name": "test-notes-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "软件测试方向的个人博客（Hexo + Redefine）",
+  "scripts": {
+    "clean": "hexo clean",
+    "build": "hexo generate",
+    "server": "hexo server",
+    "deploy": "hexo deploy"
+  },
+  "dependencies": {
+    "hexo": "^8.1.2",
+    "hexo-generator-archive": "^2.0.0",
+    "hexo-generator-category": "^2.0.0",
+    "hexo-generator-index": "^4.0.0",
+    "hexo-generator-searchdb": "^1.5.0",
+    "hexo-generator-tag": "^2.0.0",
+    "hexo-renderer-ejs": "^2.0.0",
+    "hexo-renderer-less": "^4.0.0",
+    "hexo-renderer-marked": "^7.0.0",
+    "hexo-server": "^3.0.0",
+    "hexo-theme-async": "^2.2.7",
+    "hexo-wordcount": "^6.0.1"
+  },
+  "hexo": {
+    "version": "8.1.2"
+  }
+}

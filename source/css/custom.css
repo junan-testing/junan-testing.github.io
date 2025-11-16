@@ -1,0 +1,328 @@
+/* ============================================================
+   测试手记 · 自定义配色
+   浅蓝灰底 + 白色卡片 + 单一蓝色强调（#0071EC）
+   ============================================================ */
+
+/* 浅色：与求职助手/无障碍工具的浅色 token 对齐 */
+html.light,
+body.light-mode {
+  --background-color: #F4F6FB;
+  --background-color-transparent: rgba(244, 246, 251, 0.8);
+  --background-color-transparent-15: rgba(244, 246, 251, 0.15);
+  --background-color-transparent-40: rgba(244, 246, 251, 0.4);
+  --background-color-transparent-80: rgba(244, 246, 251, 0.8);
+  --second-background-color: #FFFFFF;
+  --third-background-color: #EEF3FA;
+  --third-background-color-transparent: rgba(238, 243, 250, 0.7);
+
+  --default-text-color: #111827;
+  --first-text-color: #0F172A;
+  --second-text-color: #1F2937;
+  --third-text-color: #5F6B7A;
+  --fourth-text-color: #94A3B8;
+  --link-color: #0062CE;
+
+  --primary-color: #0071EC;
+  --selection-color: #CDE3FF;
+  --border-color: #E6EBF2;
+  --shadow-color-1: rgba(15, 23, 42, 0.06);
+  --shadow-color-2: rgba(15, 23, 42, 0.04);
+  --shadow-hover-color: rgba(15, 23, 42, 0.12);
+
+  --scrollbar-color: #C3CEDD;
+  --scrollbar-color-hover: #9AA9BC;
+  --scroll-bar-bg-color: #F4F6FB;
+  --avatar-background-color: #0071EC;
+
+  --redefine-box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  --redefine-box-shadow-hover: 0 2px 8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.08);
+  --redefine-box-shadow-flat: 0 1px 2px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  --redefine-box-shadow-flat-hover: 0 2px 8px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+/* 深色：沿用「深色 bg #0B0E14 / card #171B24 / fill #222936」 */
+html.dark,
+body.dark-mode {
+  --background-color: #0B0E14;
+  --background-color-transparent: rgba(11, 14, 20, 0.8);
+  --background-color-transparent-15: rgba(11, 14, 20, 0.15);
+  --background-color-transparent-40: rgba(11, 14, 20, 0.4);
+  --background-color-transparent-80: rgba(11, 14, 20, 0.8);
+  --second-background-color: #171B24;
+  --third-background-color: #222936;
+  --third-background-color-transparent: rgba(34, 41, 54, 0.7);
+
+  --default-text-color: #E5EAF3;
+  --first-text-color: #F5F7FB;
+  --second-text-color: #CBD4E1;
+  --third-text-color: #8B97A8;
+  --fourth-text-color: #5B6676;
+  --link-color: #8FC1FF;
+
+  --primary-color: #0A84FF;
+  --selection-color: #23395B;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --shadow-color-1: rgba(0, 0, 0, 0.45);
+  --shadow-color-2: rgba(0, 0, 0, 0.3);
+  --shadow-hover-color: rgba(0, 0, 0, 0.55);
+
+  --scrollbar-color: #3A4557;
+  --scrollbar-color-hover: #52627A;
+  --scroll-bar-bg-color: #0B0E14;
+  --avatar-background-color: #0A84FF;
+
+  --redefine-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --redefine-box-shadow-hover: 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --redefine-box-shadow-flat: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --redefine-box-shadow-flat-hover: 0 2px 10px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* 导航栏：纯白半透明 + 细分割线（深色用深蓝黑） */
+.navbar-container {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: none !important;
+}
+body.dark-mode .navbar-container,
+html.dark .navbar-container {
+  background: rgba(11, 14, 20, 0.82) !important;
+}
+.navbar-container .navbar-content .right .desktop .navbar-list .navbar-item a.active {
+  color: var(--primary-color);
+}
+.navbar-container .navbar-content .left .logo-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* 首页文章卡片与侧栏卡片：白底 + 1px 描边，不用重阴影 */
+.home-content-container .home-article-list .home-article-item,
+.home-sidebar-container .sidebar-content,
+.home-sidebar-container .sidebar-links {
+  background: var(--second-background-color) !important;
+  border: 1px solid var(--border-color);
+  box-shadow: none !important;
+}
+.home-sidebar-container .sidebar-links .site-info {
+  background: var(--second-background-color) !important;
+}
+.home-content-container .home-article-list .home-article-item:hover,
+.home-sidebar-container .sidebar-content:hover,
+.home-sidebar-container .sidebar-links:hover {
+  box-shadow: var(--redefine-box-shadow-hover) !important;
+}
+.home-content-container .home-article-list .home-article-item .home-article-title {
+  color: var(--first-text-color);
+}
+.home-content-container .home-article-list .home-article-item .home-article-title:hover {
+  color: var(--primary-color);
+}
+
+/* 文章页 / 独立页面同样使用白卡片 */
+.post-page-container .article-content-container,
+.page-container .main-content-body .main-content .page-template-container,
+.archive-list-container .archive-item,
+.category-list-container .category-item,
+.tagcloud-container .tagcloud-item {
+  border: 1px solid var(--border-color);
+  box-shadow: none !important;
+}
+
+/* 链接与强调统一使用主色 */
+.markdown-body a,
+.page-template-content a {
+  color: var(--link-color);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.markdown-body a:hover,
+.page-template-content a:hover {
+  border-bottom-color: var(--link-color);
+}
+
+/* 正文阅读宽度与中文排版 */
+.markdown-body {
+  color: var(--default-text-color);
+  letter-spacing: 0.01em;
+  word-wrap: break-word;
+}
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  color: var(--first-text-color);
+}
+.markdown-body blockquote {
+  border-left: 3px solid var(--primary-color) !important;
+  background: var(--third-background-color) !important;
+  color: var(--second-text-color) !important;
+}
+.markdown-body code:not(pre code) {
+  background: var(--third-background-color);
+  color: var(--second-text-color);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.markdown-body pre code,
+.markdown-body .highlight {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* 行内代码块 / 提示块颜色统一 */
+.markdown-body .note,
+.markdown-body .note.blue {
+  border-left-color: var(--primary-color) !important;
+}
+
+/* 页脚：细线 + 低对比次要文字 */
+.footer {
+  border-top: 1px solid var(--border-color) !important;
+  background: transparent !important;
+}
+
+/* 右侧工具栏：白卡片按钮 */
+.side-tools-container .right-bottom-tools {
+  background: var(--second-background-color) !important;
+  border: 1px solid var(--border-color);
+  box-shadow: none !important;
+}
+.side-tools-container .right-bottom-tools:hover {
+  background: var(--primary-color) !important;
+  border-color: var(--primary-color);
+}
+.side-tools-container .right-bottom-tools:hover i {
+  color: #fff !important;
+}
+
+/* 文章页目录 */
+.toc-content-container {
+  border-left-color: var(--border-color) !important;
+}
+
+/* 移动端底部菜单（小屏白底） */
+.mobile-navbar,
+.mobile-navbar-container {
+  background: var(--second-background-color) !important;
+}
+
+/* 首屏无横幅时，内容顶部留白适中 */
+.page-container .main-content-container .main-content-body {
+  padding-top: 28px;
+}
+
+/* ===== 第二轮调整：让文章页与独立页面更贴合「浅蓝灰底 + 白卡片」 ===== */
+
+/* 文章页：让正文容器以白卡片形式承载内容 */
+.page-container .post-page-container .article-content-container {
+  background: var(--second-background-color) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: none !important;
+  border-radius: 18px !important;
+}
+.page-container .main-content-body .main-content .page-template-container {
+  background: var(--second-background-color) !important;
+}
+
+/* 文章标题字号收敛，避免长标题占满屏幕 */
+.article-title-regular {
+  font-size: 1.9rem !important;
+  line-height: 1.4 !important;
+  padding: 2px 8px !important;
+  letter-spacing: 0 !important;
+}
+.article-title-cover {
+  font-size: 1.75rem !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 768px) {
+  .article-title-regular {
+    font-size: 1.5rem !important;
+    padding: 2px 4px !important;
+  }
+}
+
+/* 文章卡片：白底 + 细描边，覆盖模板里透明容器的位置 */
+.post-page-container .article-content-container .article-title,
+.post-page-container .article-content-container .article-content,
+.post-page-container .article-content-container .article-header {
+  background: transparent;
+}
+
+/* 归档页与分类页：白卡片 + 1px 边框 */
+.archive-list-container,
+.category-list-container,
+.tagcloud-container {
+  background: var(--second-background-color) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 18px;
+  box-shadow: none !important;
+}
+.page-container .main-content-body .main-content .archive-list-container,
+.page-container .main-content-body .main-content .category-list-container,
+.page-container .main-content-body .main-content .tagcloud-container {
+  padding: 26px 28px;
+}
+
+/* 文章页目录容器：轻微透明，不抢正文 */
+.toc-content-container {
+  background: transparent !important;
+}
+
+/* 右侧工具栏与正文保持留白 */
+.side-tools-container {
+  right: 18px;
+}
+
+/* ===== 深色模式微调 ===== */
+body.dark-mode .navbar-container {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+body.dark-mode .home-content-container .home-article-list .home-article-item,
+body.dark-mode .home-sidebar-container .sidebar-content,
+body.dark-mode .home-sidebar-container .sidebar-links,
+body.dark-mode .archive-list-container,
+body.dark-mode .category-list-container,
+body.dark-mode .tagcloud-container,
+body.dark-mode .page-template-container {
+  background: var(--second-background-color) !important;
+}
+body.dark-mode .side-tools-container .right-bottom-tools {
+  background: var(--second-background-color) !important;
+}
+
+/* 移动端：去掉多余描边，保留干净卡片 */
+@media (max-width: 640px) {
+  .page-container .main-content-body .main-content .archive-list-container,
+  .page-container .main-content-body .main-content .category-list-container,
+  .page-container .main-content-body .main-content .tagcloud-container {
+    padding: 16px 14px;
+  }
+  .home-content-container .home-article-list .home-article-item {
+    border-radius: 14px;
+  }
+}
+
+/* 侧边工具栏层级：避免被正文卡片遮挡，保证齿轮按钮可点击 */
+.page-container .right-side-tools-container {
+  z-index: 1100;
+}
+.side-tools-container .visible-tools-list {
+  position: relative;
+  z-index: 2;
+}
+
+/* 归档/分类/标签/关于等独立页面的大标题收敛，减少与正文字号的割裂 */
+.page-template-container .page-template-content h1,
+.page-template-container > h1,
+.category-list-container > h1,
+.tagcloud-container > h1,
+.archive-list-container .archive-title,
+.page-title-header {
+  font-size: 1.7rem !important;
+  line-height: 1.4 !important;
+  margin-bottom: 22px !important;
+}
+/* 独立页面正文标题层级：h2 稍小，避免页内标题比页面标题还大 */
+.page-template-content h2 { font-size: 1.35rem !important; }
+.page-template-content h3 { font-size: 1.15rem !important; }
+/* 首页侧栏博客名称字号略收敛 */
+.home-sidebar-container .sidebar-links .site-info .site-name { font-size: 1.05rem !important; }

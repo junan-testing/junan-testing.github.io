@@ -1,0 +1,49 @@
+/* JunAn 自定义：简洁化 + 导航常显 + 正文排版 */
+
+/* 横幅用主题初版高度 */
+.trm-scroll-hint-frame { display: none !important; }
+
+/* 导航常显：移动端不再折叠进汉堡菜单，全部直接显示 */
+@media (max-width: 1200px) {
+  .trm-top-bar { height: auto; }
+  .trm-top-bar .container { flex-wrap: wrap; padding-top: 6px; padding-bottom: 2px; }
+  .trm-top-bar .container .trm-left-side { width: auto; justify-content: flex-start; }
+  .trm-top-bar .trm-logo-text { display: block !important; font-size: 18px; }
+  .trm-top-bar .container .trm-logo-frame { height: 52px; }
+  .trm-menu-btn { display: none !important; }
+  .trm-top-bar .container .trm-right-side {
+    position: static; opacity: 1; pointer-events: auto; transform: none;
+    box-shadow: none; background: transparent; padding: 0;
+    width: 100%; height: auto; order: 3;
+    flex-direction: row; flex-wrap: wrap; justify-content: center;
+  }
+  .trm-menu { width: 100%; order: 2; }
+  .trm-menu nav ul { flex-direction: row; flex-wrap: wrap; justify-content: center; margin: 0; }
+  .trm-menu nav ul li { width: auto; height: 42px; display: flex; }
+  .trm-menu nav ul li a { height: 42px; line-height: 42px; padding: 0 14px; font-size: 13px; letter-spacing: 1px; }
+  .trm-mode-switcher-place { position: absolute; top: 14px; right: 52px; }
+  .trm-top-bar .trm-search-btn { position: absolute; top: 18px; right: 18px; margin: 0 !important; }
+}
+
+/* 正文排版：关于页与文章页统一 */
+.trm-content, #article-container { font-size: 16px; line-height: 1.9; word-break: break-word; }
+.trm-content h2, #article-container h2 {
+  font-size: 1.35rem; margin: 2em 0 0.8em; padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--theme-bg2-color, #e8eaee);
+}
+.trm-content h2:first-child, #article-container h2:first-child { margin-top: 0.4em; }
+.trm-content h3, #article-container h3 { font-size: 1.12rem; margin: 1.6em 0 0.6em; }
+.trm-content p, #article-container p { margin: 0 0 1em; }
+.trm-content ul, .trm-content ol, #article-container ul, #article-container ol { margin: 0 0 1em; padding-left: 1.4em; }
+.trm-content li, #article-container li { margin-bottom: 0.35em; }
+.trm-content table, #article-container table {
+  display: block; width: 100%; overflow-x: auto; border-collapse: collapse;
+  margin: 0 0 1.2em; font-size: 0.94rem; line-height: 1.7;
+}
+.trm-content th, .trm-content td, #article-container th, #article-container td {
+  border: 1px solid var(--theme-bg2-color, #e8eaee); padding: 8px 12px; text-align: left; vertical-align: top;
+}
+.trm-content th, #article-container th { background: var(--theme-bg2-color, #f4f5f7); white-space: nowrap; }
+.trm-content td:first-child, #article-container td:first-child { white-space: nowrap; font-weight: 600; }
+.trm-content a, #article-container a { text-decoration: none; }
+.trm-content a:hover, #article-container a:hover { text-decoration: underline; }

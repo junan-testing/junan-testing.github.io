@@ -1,0 +1,315 @@
+# Redefine 主题配置 —— 视觉随「浅蓝灰背景 + 白色卡片 + 单一蓝色强调 #0071EC」
+# 文档：https://redefine-docs.ohevan.com
+
+info:
+  title: JunAn 的测试手记
+  subtitle: 4 年软件测试经验 · 接口自动化 / UI 自动化 / 测试平台
+  author: JunAn
+  url: https://junan-testing.github.io
+
+defaults:
+  favicon: /images/favicon.svg
+  logo:
+  avatar: /images/avatar.png
+
+colors:
+  primary: "#0071EC"
+  secondary:
+  default_mode: light
+
+global:
+  fonts:
+    chinese:
+      enable: false
+      family:
+      url:
+    english:
+      enable: false
+      family:
+      url:
+    title:
+      enable: false
+      family:
+      url:
+  content_max_width: 1000px
+  sidebar_width: 210px
+  hover:
+    shadow: true
+    scale: false
+  scroll_progress:
+    bar: true
+    percentage: true
+  website_counter:
+    url: https://cn.vercount.one/js
+    enable: false
+    site_pv: true
+    site_uv: true
+    post_pv: true
+  single_page: true
+  preloader:
+    enable: false
+    custom_message:
+  side_tools:
+    auto_expand: false
+    gear_rotation: false
+  open_graph:
+    enable: true
+    image: /images/redefine-og.webp
+    description: JunAn的软件测试个人博客：接口自动化、UI 自动化、性能测试与测试工具开发。
+  google_analytics:
+    enable: false
+    id:
+
+fontawesome:
+  thin: false
+  light: false
+  duotone: false
+  sharp_solid: false
+
+# 关掉首页大图横幅，保持干净的列表式首页
+home_banner:
+  enable: false
+  style: static
+  image:
+    light:
+    dark:
+  title: JunAn 的测试手记
+  subtitle:
+    text: []
+    hitokoto:
+      enable: false
+      show_author: false
+      refresh_on_loop: false
+      api: https://v1.hitokoto.cn
+    typing_speed: 100
+    backing_speed: 80
+    starting_delay: 500
+    backing_delay: 1500
+    loop: false
+    smart_backspace: true
+  text_color:
+    light: "#111827"
+    dark: "#F5F7FB"
+  text_style:
+    title_size: 2.4rem
+    subtitle_size: 1.2rem
+    line_height: 1.3
+  custom_font:
+    enable: false
+    family:
+    url:
+  social_links:
+    enable: false
+    style: center
+    links: []
+    qrs: []
+
+navbar:
+  auto_hide: false
+  color:
+    left: "#FFFFFF"
+    right: "#FFFFFF"
+    transparency: 92
+  width:
+    home: 1200px
+    pages: 1000px
+  links:
+    # 主题自带 Home 键，设为 none 以启用自定义中文键并避免导航重复
+    Home:
+      path: none
+      icon: fa-regular fa-house
+    首页:
+      path: /
+      icon: fa-regular fa-house
+    归档:
+      path: /archives/
+      icon: fa-regular fa-archive
+    分类:
+      path: /categories/
+      icon: fa-regular fa-folder
+    标签:
+      path: /tags/
+      icon: fa-regular fa-tags
+    关于:
+      path: /about/
+      icon: fa-regular fa-user
+  search:
+    enable: true
+    preload: true
+
+home:
+  sidebar:
+    enable: true
+    position: left
+    first_item: info
+    announcement: 4 年软件测试经验，记录接口自动化、Appium / Selenium UI 自动化与测试工具开发的实践。
+    show_on_mobile: true
+    links:
+      归档:
+        path: /archives/
+        icon: fa-regular fa-archive
+      分类:
+        path: /categories/
+        icon: fa-regular fa-folder
+      标签:
+        path: /tags/
+        icon: fa-regular fa-tags
+      关于:
+        path: /about/
+        icon: fa-regular fa-user
+  article_date_format: YYYY-MM-DD
+  excerpt_length: 150
+  word_count:
+    enable: true
+    count: true
+    min2read: true
+  categories:
+    enable: true
+    limit: 2
+  tags:
+    enable: true
+    limit: 3
+
+articles:
+  style:
+    font_size: 16px
+    line_height: 1.75
+    image_border_radius: 12px
+    image_alignment: center
+    image_caption: false
+    link_icon: true
+    delete_mask: false
+    title_alignment: left
+    heading_spacing: default
+  word_count:
+    enable: true
+    count: true
+    min2read: true
+  author_label:
+    enable: false
+    auto: false
+    list: []
+  code_block:
+    copy: true
+    style: mac
+    highlight_theme:
+      light: github
+      dark: github-dark
+    font:
+      enable: false
+      family:
+      url:
+  toc:
+    enable: true
+    max_depth: 3
+    number: false
+    expand: true
+    init_open: true
+    title_max_length: 40
+  copyright:
+    enable: false
+    default: public_domain
+  lazyload: true
+  pangu_js: false
+  recommendation:
+    enable: false
+    title: 推荐阅读
+    limit: 3
+    mobile_limit: 2
+    placeholder:
+    skip_dirs: []
+
+# 先不接评论系统，后续可换 giscus / waline
+comment:
+  enable: false
+  system: waline
+  config:
+    waline:
+      serverUrl:
+      lang: zh-CN
+      emoji: []
+      recaptchaV3Key:
+      turnstileKey:
+      reaction: false
+    gitalk:
+      clientID:
+      clientSecret:
+      repo:
+      owner:
+      proxy:
+    twikoo:
+      version: 1.6.10
+      server_url:
+      region:
+    giscus:
+      repo:
+      repo_id:
+      category:
+      category_id:
+      mapping: pathname
+      strict: 0
+      reactions_enabled: 1
+      emit_metadata: 0
+      lang: zh-CN
+      input_position: bottom
+      loading: lazy
+    artalk:
+      server:
+      site:
+    utterances:
+      repo:
+      issue_term: pathname
+      issue_number:
+      label:
+      theme_light: github-light
+      theme_dark: github-dark
+
+footer:
+  runtime: false
+  icon: '<i class="fa-regular fa-pen-to-square"></i>'
+  start: 2026/12/26 00:00:00
+  statistics: true
+  customize: 'JunAn · 软件测试工程实践记录'
+  icp:
+    enable: false
+    number:
+    url:
+
+# 注入自定义样式：浅蓝灰底 + 白卡片 + 蓝灰层次
+inject:
+  enable: true
+  head:
+    - '<link rel="stylesheet" href="/css/custom.css">'
+    - '<link rel="stylesheet" href="/css/cool.css?v=2">'
+  footer:
+    - '<script src="/js/custom.js" defer></script>'
+    - '<script src="/js/cool.js?v=1" defer></script>'
+
+plugins:
+  feed:
+    enable: false
+  aplayer:
+    enable: false
+    type: fixed
+    audios: []
+  mermaid:
+    enable: false
+    version: "11.4.1"
+    theme:
+      light: default
+      dark: dark
+
+page_templates:
+  friends_column: 2
+  tags_style: cloud
+  masonry:
+    batch_size: 12
+    initial_batch_size: 24
+
+cdn:
+  enable: false
+  provider: npmmirror
+  custom_url:
+
+developer:
+  enable: false
