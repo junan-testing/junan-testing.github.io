@@ -1,6 +1,7 @@
 ---
 title: Excel 写接口用例，问题多半出在数据上
 date: 2026-01-19 21:30:00
+cover: /img/covers/excel-keyword-driven-data.jpg
 categories:
   - 接口测试
 tags:

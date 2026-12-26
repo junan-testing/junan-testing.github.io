@@ -1,6 +1,7 @@
 ---
 title: 点了暂停再继续，任务跑了一下又停了
 date: 2026-12-23 12:30:00
+cover: /img/covers/jobmate-pause-resume.jpg
 categories:
   - UI 自动化
 tags:

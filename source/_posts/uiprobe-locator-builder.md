@@ -1,6 +1,7 @@
 ---
 title: 录下来的 XPath，是从控件树里算出来的
 date: 2026-12-25 17:40:00
+cover: /img/covers/uiprobe-locator-builder.jpg
 categories:
   - UI 自动化
 tags:

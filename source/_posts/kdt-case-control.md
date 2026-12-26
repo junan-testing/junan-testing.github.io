@@ -1,6 +1,7 @@
 ---
 title: 在 Excel 里加两列，控制用例跳过和重试
 date: 2026-01-25 22:30:00
+cover: /img/covers/kdt-case-control.jpg
 categories:
   - 接口测试
 tags:

@@ -1,6 +1,7 @@
 ---
 title: 开篇：我为什么写这个测试博客
 date: 2026-12-26 09:00:00
+cover: /img/covers/hello-test-notes.jpg
 categories:
   - 随笔
 tags:

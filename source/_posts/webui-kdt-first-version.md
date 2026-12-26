@@ -1,6 +1,7 @@
 ---
 title: Web UI 自动化第一版，关键字还是写在 Excel 里
 date: 2025-12-08 22:10:00
+cover: /img/covers/webui-kdt-first-version.jpg
 categories:
   - UI 自动化
 tags:

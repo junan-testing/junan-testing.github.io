@@ -1,6 +1,7 @@
 ---
 title: 动作补到 59 个之后，步骤编辑改成了分类树
 date: 2026-12-26 15:40:00
+cover: /img/covers/uiprobe-actions-step-tree.jpg
 categories:
   - UI 自动化
 tags:

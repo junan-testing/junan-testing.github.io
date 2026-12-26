@@ -1,6 +1,7 @@
 ---
 title: 一条定位找不到，UI探针会按顺序再试几条
 date: 2026-12-25 22:40:00
+cover: /img/covers/uiprobe-locator-fallback.jpg
 categories:
   - UI 自动化
 tags:

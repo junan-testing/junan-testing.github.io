@@ -1,6 +1,7 @@
 ---
 title: UI探针的导出改成了 zip
 date: 2026-12-26 22:30:00
+cover: /img/covers/uiprobe-folder-export.jpg
 categories:
   - UI 自动化
 tags:
