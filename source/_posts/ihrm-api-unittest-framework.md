@@ -1,5 +1,5 @@
 ---
-title: 最早那套接口框架，是用 unittest 写的
+title: IHRM 接口练习：unittest 加 requests
 date: 2022-11-10 22:40:00
 categories:
   - 接口测试
@@ -10,7 +10,7 @@ tags:
   - 接口自动化
 ---
 
-[仓库](https://gitee.com/lyh53/ihrm-api-test-framework) 是最早的一套接口自动化练习，Python + unittest + requests，没有 pytest，也没有 Allure。三层目录：`api/` 放接口封装，`common/` 放鉴权和工具，`scripts/` 放用例。
+这篇记的是一套 IHRM 接口自动化练习，[仓库](https://gitee.com/lyh53/ihrm-api-test-framework) 里放着代码，Python + unittest + requests，没有 pytest，也没有 Allure。三层目录：`api/` 放接口封装，`common/` 放鉴权和工具，`scripts/` 放用例。
 
 ## 登录和请求头
 
@@ -66,4 +66,4 @@ def assert_util(self, resp, status_code, success, code, message):
 
 `run_suite.py` 创建 `TestSuite`、加用例类、用 `htmltestreport` 生成 HTML，报告写到 `report/ihrm.html`，描述里写着“用于Jenkins项目集成”。日志初始化到 `log/ihrm.log`。入口用的是 `unittest.makeSuite`，README 里专门标了 Python 3.10。
 
-这套东西能做的有限：把登录、员工增删改查按顺序跑完，失败时有一份 HTML。问题也明显：登录地址和 token 逻辑散的，数据清理每个用例自己写，用例多了以后重复代码比断言还长。后面再写接口框架，第一个收拢的就是环境配置和公共前置。
+这套东西能做的有限：把登录、员工增删改查按顺序跑完，失败时有一份 HTML。问题也明显：登录地址和 token 逻辑散的，数据清理每个用例自己写，用例多了以后重复代码比断言还长。后面再写接口框架，环境配置和公共前置是首先要收拢的。
