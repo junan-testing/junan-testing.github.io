@@ -77,5 +77,5 @@ description: 软件测试工程师 JunAn：四年 Web、App、小程序测试经
 <p>问题解决完很快就忘，过几个月再遇到又得重新查。所以把过程记下来：当时怎么想、试了什么、最后为什么这样定。少写“是什么、有什么用”的入门内容，多写做法背后的取舍，以及后来又哪里出了问题。现在写得比较多的是接口测试、UI 自动化、测试工具开发和工程化实践。</p>
 
 <h2>联系</h2>
-<div class="v3-contact"><a href="mailto:liuyuhao_test@163.com">liuyuhao_test@163.com</a><a href="https://github.com/junan-testing">GitHub</a><a href="https://gitee.com/lyh53">Gitee</a><a href="https://github.com/junan-testing/junan-testing.github.io">博客仓库</a></div>
+<div class="v3-contact"><a href="mailto:liuyuhao_test@163.com">邮箱</a><a href="https://github.com/junan-testing">GitHub</a><a href="https://gitee.com/lyh53">Gitee</a><a href="https://github.com/junan-testing/junan-testing.github.io">博客仓库</a></div>
 </div>
