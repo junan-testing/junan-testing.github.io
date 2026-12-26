@@ -1,5 +1,5 @@
 ---
-title: 学安全测试，先把 SQL 和 PHP 过了一遍
+title: 安全测试笔记：SQL 和 PHP
 date: 2024-09-26 22:16:00
 cover: /img/covers/security-test-notes.jpg
 categories:
