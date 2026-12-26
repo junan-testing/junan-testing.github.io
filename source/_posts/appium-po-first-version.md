@@ -1,6 +1,6 @@
 ---
 title: Appium PO 框架的第一版
-date: 2026-12-25 18:40:00
+date: 2026-12-25 19:12:00
 cover: /img/covers/appium-po-first-version.jpg
 categories:
   - UI 自动化

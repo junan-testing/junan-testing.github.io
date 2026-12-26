@@ -1,6 +1,6 @@
 ---
-title: 接进 Jenkins 后，数据没清掉
-date: 2026-01-29 21:20:00
+title: 用例跑完了，数据没清掉
+date: 2026-01-29 22:08:00
 cover: /img/covers/excel-api-jenkins-cleanup.jpg
 categories:
   - 接口测试

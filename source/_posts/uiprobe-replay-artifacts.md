@@ -1,6 +1,6 @@
 ---
 title: UI探针录制闪崩，根因在图标路径
-date: 2026-12-25 20:20:00
+date: 2026-12-25 20:47:00
 cover: /img/covers/uiprobe-replay-artifacts.jpg
 categories:
   - 测试工程化

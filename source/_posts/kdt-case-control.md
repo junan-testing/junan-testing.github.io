@@ -1,6 +1,6 @@
 ---
-title: 在 Excel 里加两列，控制用例跳过和重试
-date: 2026-01-25 22:30:00
+title: 用例跳不跳、要不要重试，都放在 Excel 里
+date: 2026-01-25 23:05:00
 cover: /img/covers/kdt-case-control.jpg
 categories:
   - 接口测试

@@ -1,6 +1,6 @@
 ---
 title: 会话列表里的公司名，不一定是公司名
-date: 2026-12-24 23:15:00
+date: 2026-12-24 22:41:00
 cover: /img/covers/jobmate-company-sanitizer.jpg
 categories:
   - UI 自动化

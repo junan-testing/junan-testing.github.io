@@ -1,6 +1,6 @@
 ---
 title: IHRM 接口练习：unittest 加 requests
-date: 2022-11-10 22:40:00
+date: 2022-11-10 21:33:00
 cover: /img/covers/ihrm-api-unittest-framework.jpg
 categories:
   - 接口测试

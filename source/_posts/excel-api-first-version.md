@@ -1,6 +1,6 @@
 ---
 title: 第一版接口自动化，先用 Excel 把用例跑起来
-date: 2025-11-18 22:30:00
+date: 2025-11-18 23:14:00
 cover: /img/covers/excel-api-first-version.jpg
 categories:
   - 接口测试

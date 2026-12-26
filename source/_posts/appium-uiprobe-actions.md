@@ -1,6 +1,6 @@
 ---
 title: UI探针导出的脚本，要在 Appium 框架里跑
-date: 2026-12-26 16:20:00
+date: 2026-12-26 17:03:00
 cover: /img/covers/appium-uiprobe-actions.jpg
 categories:
   - UI 自动化

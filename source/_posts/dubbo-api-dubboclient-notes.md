@@ -1,6 +1,6 @@
 ---
 title: 第一次调 Dubbo，返回的是一串字符串
-date: 2022-11-17 22:20:00
+date: 2022-11-17 21:48:00
 cover: /img/covers/dubbo-api-dubboclient-notes.jpg
 categories:
   - 接口测试

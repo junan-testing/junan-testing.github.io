@@ -1,6 +1,6 @@
 ---
 title: Appium 用例挂了，只留截图不够
-date: 2026-12-26 20:30:00
+date: 2026-12-26 21:06:00
 cover: /img/covers/appium-failure-evidence.jpg
 categories:
   - UI 自动化
