@@ -10,7 +10,7 @@ tags:
   - 接口自动化
 ---
 
-这篇记的是一套 IHRM 接口自动化练习，[仓库](https://gitee.com/lyh53/ihrm-api-test-framework) 里放着代码，Python + unittest + requests，没有 pytest，也没有 Allure。三层目录：`api/` 放接口封装，`common/` 放鉴权和工具，`scripts/` 放用例。
+这篇记的是一套 IHRM 接口自动化练习，[仓库](https://gitee.com/lyh53/ihrm-api-test-framework) 里放着代码，Python + unittest + requests。三层目录：`api/` 放接口封装，`common/` 放鉴权和工具，`scripts/` 放用例。
 
 ## 登录和请求头
 
