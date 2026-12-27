@@ -62,9 +62,11 @@ assets:
 cdn:
   css:
     - /css/admonition.css
+    - /css/xingmiao-pet.css
   js:
     head:
       - https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js
+      - /js/xingmiao-pet.js
     base:
     async:
     defer:
