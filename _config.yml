@@ -61,7 +61,7 @@ tag_map:
 meta_generator: true
 date_format: YYYY-MM-DD
 time_format: HH:mm
-updated_option: date
+updated_option: mtime
 per_page: 12
 pagination_dir: page
 
@@ -79,3 +79,23 @@ search:
 theme: async
 deploy:
   type: ''
+
+# RSS 订阅（hexo-generator-feed）
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 20
+  hub:
+  content: true
+  content_limit: 140
+  content_limit_delim: ' '
+  order_by: -date
+  autodiscovery: true
+
+# Sitemap（hexo-generator-sitemap）
+sitemap:
+  path:
+    - sitemap.xml
+  tags: true
+  categories: true
