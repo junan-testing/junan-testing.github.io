@@ -49,10 +49,11 @@ highlight:
 prismjs:
   preprocess: false
 
-index_generator:
+# 首页置顶（hexo-generator-index-plus，top 值越大越靠前）
+index_generator_plus:
   path: ''
   per_page: 12
-  order_by: -date
+  pagination_dir: page
 
 default_category: 未分类
 category_map:
