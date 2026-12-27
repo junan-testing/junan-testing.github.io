@@ -41,6 +41,7 @@ future: true
 # 代码高亮交给 Hexo 内置 highlight.js + Redefine 的代码块增强
 syntax_highlighter: highlight.js
 highlight:
+  enable: false
   line_number: false
   auto_detect: false
   tab_replace: '  '
@@ -110,3 +111,12 @@ auto_category:
 # 旧链接重定向（hexo-generator-alias）
 alias:
   cv/index.html: about/
+
+# Prism 代码高亮（hexo-prism-plugin）
+prism_plugin:
+  mode: 'preprocess'
+  theme: 'default'
+  line_number: true
+
+# 自动摘要（hexo-auto-excerpt）
+excerpt_length: 200

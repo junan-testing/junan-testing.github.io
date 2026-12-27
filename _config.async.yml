@@ -64,6 +64,7 @@ cdn:
     - /css/admonition.css
   js:
     head:
+      - https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js
     base:
     async:
     defer:
