@@ -1,5 +1,5 @@
 ---
-title: 用 JMeter 压多人协同，先把场景想清楚
+title: 用 JMeter 压了一轮多人协同
 date: 2026-03-18 21:56:00
 cover: /img/covers/jmeter-load-test.jpg
 categories:

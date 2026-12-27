@@ -1,5 +1,5 @@
 ---
-title: 压测用的 Grafana 面板，是找运维一起搭的
+title: 压测要看的 Grafana 面板，是运维帮忙搭的
 date: 2026-04-22 20:37:00
 cover: /img/covers/grafana-monitoring-ops.jpg
 categories:

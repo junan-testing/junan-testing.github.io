@@ -1,5 +1,5 @@
 ---
-title: 测 Redis 和 RabbitMQ，光看接口返回不够
+title: 本地起了一套 Redis 和 RabbitMQ，把缓存和队列验了一遍
 date: 2026-02-24 22:41:00
 cover: /img/covers/middleware-redis-rabbitmq.jpg
 categories:

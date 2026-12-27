@@ -1,5 +1,5 @@
 ---
-title: 压测到一半超时，查到了连接池和慢 SQL
+title: 压测时接口超时，问题出在连接池和慢 SQL
 date: 2026-05-14 23:09:00
 cover: /img/covers/mysql-pool-slow-sql.jpg
 categories:
