@@ -7,37 +7,27 @@ categories:
 tags:
   - Redis
   - RabbitMQ
-  - Docker
+  - 中间件
 ---
 
-接口背后接着 Redis 缓存和 RabbitMQ 队列时，接口返回 200，只说明服务端把请求收下了。缓存有没有清、消息有没有被消费、数据有没有落库，得另外看。做专项验证碰到过几次，接口看着正常，问题藏在后面。
+接口返回 200，只说明服务端把请求收下了。缓存有没有更新、消息有没有被消费、数据库里有没有变化，得另外看。Redis 和 RabbitMQ 这块，平时验证主要盯下面这些地方。
 
-## 环境先确认
+## Redis：先看数据结构对不对
 
-验证之前先确认 Redis 和 RabbitMQ 在测试环境里是通的。实例由运维维护，端口、账号先问清楚；服务状态和日志也先看一眼，别一上来就跑脚本。管理页面在 15672，队列和消息数看这里最直接。
-
-服务跑在容器里的话，先看容器状态和日志：
+Redis 的 value 有 String、List、Set、ZSet、Hash 几种，同一个业务数据用哪种结构，对应的测试点不一样。页面上的缓存有没有更新，背后要看具体命令：
 
 ```text
-docker ps
-docker logs --tail 100 redis
-docker logs --tail 100 rabbitmq
+keys project:*
+ttl project:1001
+get project:1001
+hgetall project:1002
 ```
 
-## Redis：看 key、类型和过期时间
+`keys` 按前缀找 key，`ttl` 看还剩多久过期；过期时间用 `expire` 或 `setex` 设置。String 用 `get`，Hash 用 `hgetall`，List、Set、ZSet 各有自己的读取命令。拿错命令，或者把类型弄混，测出来的结果就不对。
 
-缓存验证不能只看 `GET` 有没有值，类型和 TTL 也要对一遍：
+验证缓存更新一般是：先调一次查询接口，让数据进缓存；再走更新接口；然后把 Redis 里的值和数据库里的值对一下；最后看过期时间对不对。只对接口返回、不核对缓存，缓存没更新或者过期时间设长了都发现不了。
 
-```bash
-redis-cli --scan --pattern 'project:*' | head
-redis-cli TYPE project:1001
-redis-cli TTL project:1001
-redis-cli GET project:1001
-```
-
-同一个 key 有时是 hash 不是 string，直接 `GET` 会报错。TTL 是 -1 表示没设过期，-2 表示 key 不存在。很多缓存问题就出在更新接口漏了删 key，或者过期时间设得太长，读到的还是旧值。
-
-验证顺序一般是：先调一次查询让缓存命中，再走更新接口，然后同时看缓存和数据库，最后等 TTL 到期再看一次。我自己写的 [kdt-excel-pytest](https://gitee.com/lyh53/kdt-excel-pytest) 里，`redis_utils.py` 用连接池封了一层，写验证脚本方便：
+Python 这边用 redis 库连上去，封装成类用起来方便。我在 [kdt-excel-pytest](https://gitee.com/lyh53/kdt-excel-pytest) 里写过一层 RedisManager：
 
 ```python
 from utils.redis_utils import RedisManager
@@ -47,32 +37,46 @@ r.set_string("verify:project:1001", "1")
 print(r.get_string("verify:project:1001"))
 ```
 
-`get_string` 返回的是 bytes，比较前记得 decode。验证用的 key 统一带 `verify:` 前缀，用完删掉。扫 key 用 `SCAN`，别在共享实例上 `KEYS *`。
+`get_string` 返回的是 bytes，比较前要 decode。测试用的 key 加个 `verify:` 前缀，用完删掉，别影响其他数据。
 
-## RabbitMQ：消息到没到、消费完没完
+## RabbitMQ：消息有没有被消费
 
-发消息前先确认交换机和 routing key 的绑定，别只看发送接口没报错：
+RabbitMQ 常见的有五种消息模式：简单模式、工作队列、发布/订阅、路由模式和主题模式。测试时先确认用的哪种模式，交换机和队列有没有绑定、routing key 对不对，再去发消息。
+
+以工作队列为例，生产者发一条持久化消息：
 
 ```python
-channel.exchange_declare(exchange="direct_logs", exchange_type="direct")
-channel.basic_publish(exchange="direct_logs", routing_key="info", body="test message")
+channel.queue_declare(queue="work", durable=True)
+channel.basic_publish(
+    exchange="",
+    routing_key="work",
+    body="test message",
+    properties=pika.BasicProperties(delivery_mode=2),
+)
 ```
 
-发完看队列。管理页面能看 Ready 和 Unacknowledged 的数量，命令行也一样：
+消费端手动确认：
 
-```bash
-rabbitmqctl list_queues name messages_ready messages_unacknowledged consumers
+```python
+def call_back(ch, method, properties, body):
+    print(body.decode("utf-8"), flush=True)
+    ch.basic_ack(delivery_tag=method.delivery_tag)
+
+channel.basic_qos(prefetch_count=1)
+channel.basic_consume(queue="work", on_message_callback=call_back)
 ```
 
 几个要确认的地方：
 
-- 消费端是手动 ack 还是自动 ack。手动 ack 放在业务处理之后，失败消息还能重新投递；ack 在前、写库在后，处理中途出问题消息就丢了。
-- `prefetch_count=1` 表示一次只拿一条，避免一个消费者把所有消息都拉走。这个参数漏配，多消费者也分不匀。
-- 队列和消息是否持久化。服务重启后消息还在不在，很容易漏测。
-- 死信队列和重试次数。处理失败的消息去哪了，得能查到。
+- 队列和消息是否持久化。服务重启后消息还在不在，是在这个开关上看的。
+- 自动确认还是手动确认。手动确认放在消息处理完之后；消费端处理失败时，消息还能重新投递。
+- `prefetch_count=1` 表示一个消费者一次只拿一条消息，避免一个消费者把消息全拉走。
+- 消费端处理失败的时候，消息是重新入队还是丢了；模拟断网、重启时，要看看有没有重复或丢失。
 
-再写个消费者脚本打印 body，看消息有没有被正常消费，再看数据库里对应状态变了没有。接口、队列、数据库三边对上再结束。
+管理页面能看到队列里的消息数、消费者数量，以及连接和通道的状态，跑完一轮对照着看比较直观。
 
-## 一套检查顺序
+## 验证顺序
 
-我现在验证这类接口基本按这个顺序走：接口返回 → Redis 里的 key 和 TTL → 队列的 Ready/Unacked 和消息是否被消费 → 数据库里的最终状态 → 应用日志。中间件不一定每次都要全看，但接口报成功就收工，很容易漏掉真正的问题。
+接口返回 → Redis 里的 key 和过期时间 → 队列里的消息和消费者 → 数据库 → 应用日志。
+
+接口成功只是一层。缓存和队列在数据和最终结果之间，中间这一环没对上，只看接口是看不出来的。
