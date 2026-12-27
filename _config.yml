@@ -100,3 +100,13 @@ sitemap:
     - sitemap.xml
   tags: true
   categories: true
+
+# 按目录自动分类（hexo-auto-category）
+auto_category:
+  enable: true
+  multiple: true
+  depth:
+
+# 旧链接重定向（hexo-generator-alias）
+alias:
+  cv/index.html: about/
