@@ -1,5 +1,5 @@
 ---
-title: Appium 用例挂了，只留截图不够
+title: Appium 用例挂了光有截图不够
 date: 2026-12-26 21:06:00
 cover: /img/covers/appium-failure-evidence.jpg
 categories:
@@ -11,60 +11,14 @@ tags:
   - 失败现场
 ---
 
-Appium 用例挂掉，只留一张截图，很多时候说明不了问题。
+Appium 用例挂掉只留一张截图，经常说明不了问题。点「提交」没反应，截图里按钮还在，看不出是点击没生效、页面在转圈，还是 Toast 刚消失。我想看的是失败前那两三秒。
 
-点“提交”没反应，截图里按钮还在，看不出是点击没生效、页面还在转圈，还是上一次点击弹的 Toast 刚消失。我想要的是失败前那两三秒发生了什么。
+[appium-po-framework](https://gitee.com/junan-testing/appium-po-framework) v2.3.0 给失败的设备用例留三样：截图、页面结构、一段转成 GIF 的录屏。录屏在用例开始前就开，`start_recording_screen(timeLimit=600, forceRestart=True)`，失败停掉转 GIF，通过丢弃。等失败再录，现场已经没了。`forceRestart` 防上个用例没停干净，600 秒上限防卡死占内存。
 
-[appium-po-framework](https://gitee.com/lyh53/appium-po-framework) v2.3.0 给失败的设备用例留了三样东西：失败截图、当时的页面结构、一段转成 GIF 的录屏。
+不留 MP4，体积大，Allure 里点开还要下载。2fps、宽 480、128 色的 GIF 够看清页面动没动、按钮点没点到、Toast 何时消失。ffmpeg 用 `imageio-ffmpeg` 自带的，不用系统装。
 
-## 录屏从用例开始就开着
+录屏在 `pytest_runtest_makereport` 里停，不放 fixture 的 teardown：setup 阶段就失败时（设备连不上、App 没启动）teardown 不一定跑，hook 里把 setup 失败也算进去。转 GIF、附加报告这些步骤自己出错就 catch 掉只打日志，附加证据失败不能盖掉真正的用例错误，原始异常栈要完整保留。
 
-带 `device` 标记的用例，开始前调用 Appium 的 `start_recording_screen`，失败时停掉转 GIF，通过就丢弃。等失败再录，现场已经没了。
+截图同时写 Allure 和本地 `screenshot/`，文件名带用例名和时间，Windows 非法字符换下划线、截到 80 字符。页面结构单独一个附件：截图看长什么样，page source 看当时有哪些控件、id 和文案，配合定位器多候选，能对出是哪一级候选找错了还是根本没找到。
 
-```python
-driver.start_recording_screen(timeLimit=600, forceRestart=True)
-```
-
-`forceRestart=True` 防止上一个用例没停干净，这次录到它的尾巴。`timeLimit` 给 600 秒，正常用不到，主要防某个用例卡死后录屏一直占着设备内存。
-
-不直接留 MP4，体积大，Allure 里点开还得下载。定位问题用 2fps 的 GIF 大多够了：页面在动，按钮有没有被点到，Toast 什么时候消失，都看得出来。转换参数是 2fps、宽 480、128 色，用 ffmpeg 的 palettegen 压颜色数。系统不用装 ffmpeg，`imageio-ffmpeg` 自带一份。
-
-## 停止的时机
-
-录屏在 `pytest_runtest_makereport` 里停，不是写进 fixture 的 teardown：
-
-```python
-@pytest.hookimpl(hookwrapper=True, tryfirst=True)
-def pytest_runtest_makereport(item, call):
-    outcome = yield
-    report = outcome.get_result()
-    if getattr(item, "screen_recording_active", False) and (
-        report.when == "call" or (report.when == "setup" and report.failed)
-    ):
-        finish_screen_recording(item, report)
-```
-
-fixture 在 setup 阶段就失败时（设备连不上、App 没启动），teardown 不一定按预期跑。hook 里把 `setup` 失败也算进去，已经开着的录屏能停掉，不会留给下一次。
-
-录屏、转 GIF、附加报告这几步自己也会出错。ffmpeg 路径找不到、转换超过 300 秒、写文件失败，都 catch 掉只打日志。附加证据失败不能把真正的用例错误盖掉，失败报告里最该完整保留的是原始异常栈。
-
-## 截图和页面结构
-
-失败截图同时写到 Allure 和本地 `screenshot/`，文件名是 `失败截图_用例名_时间.png`。用例名常带参数化的中括号，Windows 下的非法字符 `< > : " / \ | ? *` 统一换成下划线，长度截到 80 字符，免得路径太长。
-
-页面结构是另一个附件：
-
-```python
-allure.attach(driver.page_source, name=f"失败页面结构 - {item.name}",
-              attachment_type=allure.attachment_type.TEXT)
-```
-
-截图看的是“页面长什么样”，page source 看的是“当时页面上有哪些控件、id 和文案”。配合定位器的多候选和兜底，失败时能对出是哪一级候选把元素找错了，还是根本没找到。
-
-## 开关和代价
-
-录屏有成本，帧率再低也在持续读屏。配置里有 `screen_record_on_failure` 开关，还有 fps、宽度、颜色数几个参数，低配机器上可以关。截图和页面结构默认开着，开销小得多。
-
-本地留一份，是因为 Allure 报告不一定每次都能打开，CI 产物会过期，下载也慢。文件在 `screenshot/`、`video/`，翻目录就能看。代价是目录越堆越大，得定期清。
-
-现在排偶现问题，我一般先翻 GIF，看界面卡在哪一步，再对照 page source 查当时的控件，截图确认最后看到的画面。不少偶现问题到这一步就能在本地复现，不用再找开发要日志。
+录屏有成本，配置里有 `screen_record_on_failure` 开关和 fps、宽度、颜色数，低配机器可以关；截图和页面结构开销小，默认开。本地留一份是因为 Allure 不一定打得开、CI 产物会过期，代价是目录越堆越大要定期清。现在排偶现问题先翻 GIF 看卡在哪一步，再对 page source，截图确认最后画面，不少问题本地就能复现。
