@@ -10,7 +10,7 @@ tags:
   - Excel
 ---
 
-11 月中旬动手写这个接口自动化框架，[仓库](https://gitee.com/lyh53/kdt-excel-pytest) 第一版只干一件事：让接口用例从 Excel 里跑起来。
+11 月中旬动手写这个接口自动化框架，[仓库](https://gitee.com/junan-testing/kdt-excel-pytest) 第一版只干一件事：让接口用例从 Excel 里跑起来。
 
 用例是组里几个人一起写的，表格大家都会。接口多，回归全靠手点不现实；让所有人都直接写 Python 又没那个工夫。Excel 一行一条，谁都能往里加。
 

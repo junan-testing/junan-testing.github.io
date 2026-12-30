@@ -10,7 +10,7 @@ tags:
   - 关键字驱动
 ---
 
-12 月初开始写 Web UI 的关键字驱动框架，仓库在 [kdt-ui-auto-framework](https://gitee.com/lyh53/kdt-ui-auto-framework)。和接口那套一样，用例还是放在 Excel 里，只是从一行一条接口请求，变成一行一个步骤。
+12 月初开始写 Web UI 的关键字驱动框架，仓库在 [kdt-ui-auto-framework](https://gitee.com/junan-testing/kdt-ui-auto-framework)。和接口那套一样，用例还是放在 Excel 里，只是从一行一条接口请求，变成一行一个步骤。
 
 每行有 `keyword、by、value、data、index` 几个字段。`keyword` 是动作名，`by` 和 `value` 定位元素，`data` 填输入或业务参数。表里大概是这样：
 

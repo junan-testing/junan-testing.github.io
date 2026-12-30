@@ -10,7 +10,7 @@ tags:
   - Page Object
 ---
 
-12 月 25 日把 [appium-po-framework](https://gitee.com/lyh53/appium-po-framework) 整理成了 v1.0.0。目标不复杂：Page Object 管页面，pytest 管用例，Allure 看结果，失败时留下截图和页面结构。
+12 月 25 日把 [appium-po-framework](https://gitee.com/junan-testing/appium-po-framework) 整理成了 v1.0.0。目标不复杂：Page Object 管页面，pytest 管用例，Allure 看结果，失败时留下截图和页面结构。
 
 ## 页面类只放定位器和动作
 

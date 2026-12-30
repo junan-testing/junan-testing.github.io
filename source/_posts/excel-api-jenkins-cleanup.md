@@ -10,7 +10,7 @@ tags:
   - 测试数据清理
 ---
 
-一月底把 [kdt-excel-pytest](https://gitee.com/lyh53/kdt-excel-pytest) 接进 Jenkins。本地跑得好好的清理逻辑出了问题：用例跑完，造的数据还在，第二次执行撞唯一键。
+一月底把 [kdt-excel-pytest](https://gitee.com/junan-testing/kdt-excel-pytest) 接进 Jenkins。本地跑得好好的清理逻辑出了问题：用例跑完，造的数据还在，第二次执行撞唯一键。
 
 清理原来写在 session 作用域的 yield 夹具里，yield 后面删数据。本地 pytest 跑没问题；到 Jenkins 换成 `run.py` 传环境参数执行，夹具的收尾没按预期跑到。查了一阵，后来干脆不依赖夹具，把清理挪到 `pytest_sessionfinish`：
 
