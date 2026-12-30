@@ -1,6 +1,6 @@
 ---
 title: UI探针脚本导出到 Appium
-date: 2026-12-26 17:03:00
+date: 2026-12-21 21:57:00
 cover: /img/covers/appium-uiprobe-actions.jpg
 categories:
   - UI 自动化

@@ -1,6 +1,6 @@
 ---
 title: 给基咪斗写了套自动试玩脚本
-date: 2026-12-22 23:38:00
+date: 2026-12-03 21:14:00
 cover: /img/covers/jimidou-playtest.jpg
 categories:
   - 自动化测试

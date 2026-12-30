@@ -1,6 +1,6 @@
 ---
 title: 拖完步骤松手就闪崩，问题出在事件还没走完
-date: 2026-12-26 10:27:00
+date: 2026-12-25 21:33:00
 cover: /img/covers/uiprobe-drag-crash.jpg
 categories:
   - UI 自动化

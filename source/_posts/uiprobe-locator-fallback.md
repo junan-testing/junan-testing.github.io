@@ -1,7 +1,7 @@
 ---
 description: Android 自动化定位不止 XPath：UI探针的多候选定位与降级策略。
 title: 定位别只靠一条 XPath
-date: 2026-12-25 22:40:00
+date: 2026-12-17 21:09:00
 categories:
   - UI 自动化
 tags:

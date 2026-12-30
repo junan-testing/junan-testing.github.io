@@ -1,6 +1,6 @@
 ---
 title: UI探针多了录制和回放
-date: 2026-12-24 21:52:00
+date: 2026-12-09 21:48:00
 cover: /img/covers/uiprobe-recording-replay.jpg
 categories:
   - UI 自动化

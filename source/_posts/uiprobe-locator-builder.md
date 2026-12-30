@@ -1,6 +1,6 @@
 ---
 title: 录制时把 XPath 一起算出来
-date: 2026-12-25 18:07:00
+date: 2026-12-15 22:31:00
 cover: /img/covers/uiprobe-locator-builder.jpg
 categories:
   - UI 自动化
