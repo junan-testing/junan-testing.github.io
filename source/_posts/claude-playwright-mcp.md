@@ -1,10 +1,11 @@
 ---
-title: 让 Claude Code 自己开浏览器跑用例
+title: 让 Claude Code 自己开浏览器跑用例（学习笔记）
 date: 2026-09-16 23:04:00
 cover: /img/covers/claude-playwright-mcp.jpg
 categories:
   - AI 测试
 tags:
+  - 学习笔记
   - Claude Code
   - MCP
   - Playwright

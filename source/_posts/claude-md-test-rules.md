@@ -1,10 +1,11 @@
 ---
-title: 先给 Claude Code 写份 CLAUDE.md
+title: 先给 Claude Code 写份 CLAUDE.md（学习笔记）
 date: 2026-08-19 22:41:00
 cover: /img/covers/claude-md-test-rules.jpg
 categories:
   - AI 测试
 tags:
+  - 学习笔记
   - Claude Code
   - CLAUDE.md
   - 提示词
