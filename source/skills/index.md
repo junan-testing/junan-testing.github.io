@@ -162,4 +162,3 @@ python3 tools/install.py --list
 </details>
 </div>
 
-状态如实说：还没在真实项目里逐个跑过，评审和调试在陆续做。发现问题欢迎开 issue。
