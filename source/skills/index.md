@@ -1,14 +1,33 @@
 ---
 title: 测试技能库
 date: 2026-12-31 08:00:00
-description: JunAn 自己整理和在用的测试 Skills：测试全流程提效 Skills，按文件夹浏览每个 Skill，GitHub 和 Gitee 双仓开源。
+description: JunAn 自己整理和在用的测试 Skills 应用，按套装收录：测试全流程提效 Skills 等，点开文件夹查看每个 Skill，GitHub 和 Gitee 双仓开源。
 ---
 
-我自己整理和在用的测试 Skills。每个 Skill 写清什么时候用、给什么输入、出什么结果，智能体读描述自己匹配，也可以点名让它用哪个。
+我自己整理和在用的测试 Skills 应用，按套装收录。每套点开看介绍、安装方法和每个 Skill。
 
-## 测试全流程提效 Skills
+<style>
+.skill-card{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:16px 18px;margin:18px 0}
+.skill-card h3{margin:0 0 6px}
+.skill-card .meta{opacity:.65;font-size:.9em}
+.skill-tree{border:1px solid rgba(128,128,128,.35);border-radius:10px;overflow:hidden;margin:14px 0}
+.skill-tree details{border-top:1px solid rgba(128,128,128,.25)}
+.skill-tree details:first-child{border-top:none}
+.skill-tree summary{cursor:pointer;padding:10px 14px;background:rgba(128,128,128,.08);font-weight:600;list-style:none}
+.skill-tree summary::-webkit-details-marker{display:none}
+.skill-tree .sub{padding:8px 14px 4px 30px;font-weight:600;opacity:.85}
+.skill-tree .item{padding:7px 14px 7px 46px;border-top:1px solid rgba(128,128,128,.15);font-size:.95em}
+.skill-tree .desc{opacity:.7;font-size:.9em;margin-top:2px}
+.skill-tree .cnt{opacity:.6;font-weight:400;font-size:.85em}
+</style>
 
-一共 79 个 Skill，覆盖需求、用例、接口、接口自动化、UI 自动化、性能、执行与缺陷、知识库。MIT 许可，随便用、随便改、商用也行，保留版权声明就行。装之前先看目录挑用得上的，别一股脑全装，装得越多智能体越容易匹配错。
+<div class="skill-card">
+
+### 测试全流程提效 Skills
+
+<span class="meta">79 个 Skill · MIT · GitHub / Gitee 双仓</span>
+
+覆盖需求、用例、接口、接口自动化、UI 自动化、性能、执行与缺陷、知识库。每个 Skill 写清什么时候用、给什么输入、出什么结果，智能体读描述自己匹配，也可以点名让它用哪个。随便用、随便改、商用也行，保留版权声明就行。装之前先看目录挑用得上的，别一股脑全装，装得越多智能体越容易匹配错。
 
 ```bash
 git clone https://github.com/junan-testing/test-flow-skills.git
@@ -21,17 +40,6 @@ python3 tools/install.py --list
 
 点文件夹展开，点 Skill 名字查看它的 `SKILL.md` 全文。
 
-<style>
-.skill-tree{border:1px solid rgba(128,128,128,.35);border-radius:10px;overflow:hidden;margin:16px 0}
-.skill-tree details{border-top:1px solid rgba(128,128,128,.25)}
-.skill-tree details:first-child{border-top:none}
-.skill-tree summary{cursor:pointer;padding:10px 14px;background:rgba(128,128,128,.08);font-weight:600;list-style:none}
-.skill-tree summary::-webkit-details-marker{display:none}
-.skill-tree .sub{padding:8px 14px 4px 30px;font-weight:600;opacity:.85}
-.skill-tree .item{padding:7px 14px 7px 46px;border-top:1px solid rgba(128,128,128,.15);font-size:.95em}
-.skill-tree .desc{opacity:.7;font-size:.9em;margin-top:2px}
-.skill-tree .cnt{opacity:.6;font-weight:400;font-size:.85em}
-</style>
 <div class="skill-tree">
 
 <details><summary>📁 01-需求输入与分析 <span class="cnt">9 个</span></summary>
@@ -162,3 +170,4 @@ python3 tools/install.py --list
 </details>
 </div>
 
+</div>
