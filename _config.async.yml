@@ -101,6 +101,8 @@ top_bars: # <object[]> {{"title:标题":"","url:地址":"","noswup:不使用 Pja
     url: /categories/
   - title: 标签
     url: /tags/
+  - title: 测试技能库
+    url: /skills/
   - title: 关于
     url: /about/
 
